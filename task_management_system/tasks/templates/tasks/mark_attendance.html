@@ -1,0 +1,66 @@
+{% load attendance_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .contributor-item { display: flex; align-items: center; padding: 15px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px; background-color: #f9f9f9; }
+        .contributor-info { flex: 1; }
+        .contributor-name { font-weight: bold; color: #333; margin-bottom: 5px; }
+        .contributor-email { color: #666; font-size: 14px; }
+        .attendance-checkbox { margin-left: 20px; }
+        input[type="checkbox"] { transform: scale(1.5); }
+        .btn { display: inline-block; padding: 12px 24px; background-color: #007bff; color: white; text-decoration: none; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s; }
+        .btn:hover { background-color: #0056b3; }
+        .btn-secondary { background-color: #6c757d; }
+        .btn-secondary:hover { background-color: #545b62; }
+        .form-actions { text-align: center; margin-top: 30px; }
+        .form-actions a { margin-right: 10px; }
+        .date-info { text-align: center; margin-bottom: 20px; color: #666; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mark Attendance</h1>
+        
+        <div class="date-info">
+            <strong>Date:</strong> {{ date|date:"F d, Y" }}
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if contributors %}
+                {% for contributor in contributors %}
+                <div class="contributor-item">
+                    <div class="contributor-info">
+                        <div class="contributor-name">{{ contributor.name }}</div>
+                        <div class="contributor-email">{{ contributor.email }}</div>
+                    </div>
+                    <div class="attendance-checkbox">
+                        <input type="checkbox" 
+                               name="attendance_{{ contributor.id }}" 
+                               id="attendance_{{ contributor.id }}"
+                               {% if todays_attendance|get_item:contributor.id %}checked{% endif %}>
+                        <label for="attendance_{{ contributor.id }}">Present</label>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No contributors available. <a href="{% url 'add_contributor' %}">Add contributors first</a></p>
+            {% endif %}
+            
+            <div class="form-actions">
+                <button type="submit" class="btn">Submit Attendance</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

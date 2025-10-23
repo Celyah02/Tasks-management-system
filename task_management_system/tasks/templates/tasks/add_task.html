@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input[type="text"], input[type="datetime-local"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; background-color: white; }
+        input[type="checkbox"] { margin-right: 8px; transform: scale(1.2); }
+        input:focus, select:focus { outline: none; border-color: #007bff; box-shadow: 0 0 5px rgba(0,123,255,0.3); }
+        .btn { display: inline-block; padding: 12px 24px; background-color: #28a745; color: white; text-decoration: none; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s; }
+        .btn:hover { background-color: #1e7e34; }
+        .btn-secondary { background-color: #6c757d; }
+        .btn-secondary:hover { background-color: #545b62; }
+        .form-actions { text-align: center; margin-top: 30px; }
+        .form-actions a { margin-right: 10px; }
+        .error { color: #dc3545; font-size: 14px; margin-top: 5px; }
+        .help-text { color: #6c757d; font-size: 14px; margin-top: 5px; }
+        .checkbox-group { display: flex; align-items: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add New Task</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">Task Title:</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="error">{{ form.title.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.contributor.id_for_label }}">Contributor:</label>
+                {{ form.contributor }}
+                {% if form.contributor.errors %}
+                    <div class="error">{{ form.contributor.errors.0 }}</div>
+                {% endif %}
+                <div class="help-text">Select the contributor responsible for this task</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.start_date.id_for_label }}">Start Date:</label>
+                {{ form.start_date }}
+                {% if form.start_date.errors %}
+                    <div class="error">{{ form.start_date.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.due_date.id_for_label }}">Due Date:</label>
+                {{ form.due_date }}
+                {% if form.due_date.errors %}
+                    <div class="error">{{ form.due_date.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    {{ form.is_completed }}
+                    <label for="{{ form.is_completed.id_for_label }}">Mark as completed</label>
+                </div>
+                {% if form.is_completed.errors %}
+                    <div class="error">{{ form.is_completed.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn">Add Task</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

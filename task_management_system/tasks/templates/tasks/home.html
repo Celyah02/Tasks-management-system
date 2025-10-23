@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; margin-bottom: 30px; }
+        .nav-buttons { text-align: center; margin-bottom: 30px; }
+        .btn { display: inline-block; padding: 12px 24px; margin: 0 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; transition: background-color 0.3s; }
+        .btn:hover { background-color: #0056b3; }
+        .btn-success { background-color: #28a745; }
+        .btn-success:hover { background-color: #1e7e34; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #555; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; font-weight: bold; }
+        tr:hover { background-color: #f5f5f5; }
+        .status { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        .completed { background-color: #d4edda; color: #155724; }
+        .pending { background-color: #fff3cd; color: #856404; }
+        .messages { margin-bottom: 20px; }
+        .alert { padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 4px; }
+        .alert-success { color: #155724; background-color: #d4edda; border-color: #c3e6cb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Task Management System</h1>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="nav-buttons">
+            <a href="{% url 'add_contributor' %}" class="btn">Add Contributor</a>
+            <a href="{% url 'add_task' %}" class="btn btn-success">Add Task</a>
+            <a href="{% url 'mark_attendance' %}" class="btn" style="background-color: #17a2b8;">Mark Attendance</a>
+        </div>
+        
+        <div class="section">
+            <h2>Contributors ({{ contributors.count }})</h2>
+            {% if contributors %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contributor in contributors %}
+                        <tr>
+                            <td>{{ contributor.name }}</td>
+                            <td>{{ contributor.email }}</td>
+                            <td>
+                                <input type="checkbox" />
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No contributors yet. <a href="{% url 'add_contributor' %}">Add your first contributor</a></p>
+            {% endif %}
+        </div>
+        
+        <div class="section">
+            <h2>Tasks ({{ tasks.count }})</h2>
+            {% if tasks %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Contributor</th>
+                            <th>Start Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for task in tasks %}
+                        <tr>
+                            <td>{{ task.title }}</td>
+                            <td>{{ task.contributor.name }}</td>
+                            <td>{{ task.start_date|date:"M d, Y" }}</td>
+                            <td>{{ task.due_date|date:"M d, Y" }}</td>
+                            <td>
+                                <span class="status {% if task.is_completed %}completed{% else %}pending{% endif %}">
+                                    {% if task.is_completed %}Completed{% else %}Pending{% endif %}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No tasks yet. <a href="{% url 'add_task' %}">Add your first task</a></p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
